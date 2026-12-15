@@ -1,0 +1,15 @@
+# Minimal PoC mirror of dream-num/univer .github/workflows/update-snapshots.yml (flow F0002)
+# Demonstrates that github.event.comment.body (attacker-controlled comment text)
+# is interpolated unsafely into a run: script block. Harmless marker payload only.
+name: update-snapshots-poc
+
+on:
+    issue_comment:
+        types: [created]
+
+jobs:
+    echos:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Debug echo is conditions
+              run: echo ${{ github.event.comment.body }}
